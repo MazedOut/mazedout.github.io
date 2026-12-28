@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yash Jadhav, night shift</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yash Jadhav, cyber security and digital forensics student building security and AI tools. Projects, internships, skills and contact.">
+<meta property="og:title" content="Yash Jadhav">
+<meta property="og:description" content="A rainy night, a warm lamp, and security and AI projects on the desk.">
+<meta name="theme-color" content="#11122a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1f45'/%3E%3Cpath d='M10 6h12l4 12H6z' fill='%23ffc978'/%3E%3Cpath d='M15 18h2v6h4v2H11v-2h4z' fill='%23f6e7cf'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/maru-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="wall" aria-hidden="true"><canvas id="room"></canvas></div>
+<div id="spots"></div>
+<p id="says" role="status"></p>
+<p id="heard" class="sr" role="status"></p>
+
+<header>
+  <a class="me" href="#home">Yash Jadhav</a>
+  <div class="tools" hidden>
+    <time id="clock"></time>
+    <button id="lamp" type="button" aria-pressed="true">Lamp</button>
+    <button id="sound" type="button" aria-pressed="false">Sound</button>
+    <button id="motion" type="button" aria-pressed="true">Motion</button>
+    <button id="hush" type="button">Just the room</button>
+  </div>
+</header>
+
+<main>
+  <div class="hello" id="home">
+    <h1>Yash Jadhav</h1>
+    <p class="one bio"><span>cyber security, AI and too many open tabs</span> <span>powered by coffee and headphones</span> <span>the cat has admin access</span></p>
+    <p class="open">Open to work in security, forensics and AI/ML.</p>
+  </div>
+
+  <section class="pane" id="about" aria-labelledby="about-t">
+    <div class="bar"><h2 id="about-t" tabindex="-1">About</h2><button class="close" type="button" hidden>Close<span class="sr"> About</span></button></div>
+    <div class="body">
+      <p class="one">I work where security and AI meet, and I like building tools that make security data easier to trust and act on.</p>
+      <p>I’m in the third year of a B.Sc. (Hons) in IT, Cyber Security and Digital Forensics at Parul University in Vadodara, India, and a Certified Ethical Hacker (CEH v13). In 2026 I spent a semester at ITMO University in St. Petersburg, Russia, and finished it with a GPA of 5.00 out of 5.00.</p>
+      <p>On campus I’m President of the Cyber Security and Forensics Club and Technical Lead of the Software Development Club. I speak English, Hindi and Marathi.</p>
+      <h3>Education</h3>
+      <ul class="rows"><li><strong>B.Sc. (Hons) IT, Cyber Security &amp; Digital Forensics</strong><span>Parul University, Vadodara, 2024 to 2028</span><b>CGPA 9.26</b></li><li><strong>Semester exchange</strong><span>ITMO University, St. Petersburg, Feb to Jun 2026</span><b>GPA 5.00 / 5.00</b></li><li><strong>Diploma in Neural Networks &amp; Deep Learning</strong><span>Parul University, 2025 to 2026</span><b>CGPA 8.75</b></li><li><strong>Diploma in Blockchain Technology</strong><span>Parul University, 2024 to 2025</span><b>CGPA 9.30</b></li></ul>
+    </div>
+  </section>
+
+  <section class="pane" id="projects" aria-labelledby="projects-t">
+    <div class="bar"><h2 id="projects-t" tabindex="-1">Projects</h2><button class="close" type="button" hidden>Close<span class="sr"> Projects</span></button></div>
+    <div class="body">
+      <div class="picker" role="group" aria-label="Choose a project" hidden></div>
+      <article class="project" id="soc">
+        <h3>SOC Reconciliation Engine</h3>
+        <p class="one">Rebuilds what really happened when security logs disagree.</p>
+        <ul class="points"><li>Weighs conflicting EDR, IDS, SIEM and system logs by how recent each event is and how reliable its source is.</li><li>A time-travel scrubber and what-if replay show the state at any moment, each with a SHA-256 ID and an audit trail.</li><li>Pytest scenarios cover conflicts, duplicates, late or missing data and repeatable replays.</li></ul>
+        <p class="with">Built with Python, FastAPI, Pydantic, Pytest, React, TypeScript, Docker.</p>
+        <p><a class="button" href="https://github.com/MazedOut/recon-reconciliation-engine">See the code<span class="sr"> for SOC Reconciliation Engine</span></a></p>
+      </article>
+      <article class="project" id="tallybook">
+        <h3>TallyBook</h3>
+        <p class="one">An AI finance controller that shows its reasoning.</p>
+        <ul class="points"><li>Four passes of reconciliation: fixed rules handle exact, late and fee-adjusted matches, and Llama 3.3 70B only steps in to work out vendor names.</li><li>Confidence decides the route: accept at 80% and above, review from 55%, exception below that.</li><li>A briefing copilot answers in 8 languages.</li></ul>
+        <p class="with">Built with Python, FastAPI, React, TypeScript, Groq (Llama 3.3 70B), SQLite.</p>
+        <p><a class="button" href="https://github.com/MazedOut/TallyBook_Ai_Finance_Controller">See the code<span class="sr"> for TallyBook</span></a></p>
+      </article>
+      <article class="project" id="iam">
+        <h3>IAM Blast Radius Visualizer</h3>
+        <p class="one">Shows how far an attacker gets from one stolen AWS identity.</p>
+        <ul class="points"><li>A breadth-first graph engine models privilege escalation across 8 vectors and a 5-stage kill chain mapped to MITRE ATT&amp;CK.</li><li>Three industry datasets (fintech, e-commerce, healthcare), each with a trust score from A to F.</li><li>Gemini writes the remediation brief, next to a breach-cost estimate covering HIPAA, PCI-DSS, GDPR and SOC 2.</li></ul>
+        <p class="with">Built with TypeScript, React, React Flow, Zustand, AWS SDK, Boto3, Gemini API.</p>
+        <p><a class="button" href="https://github.com/MazedOut/IAM_Blast_Radius_Simulator">See the code<span class="sr"> for IAM Blast Radius Visualizer</span></a></p>
+      </article>
+      <article class="project" id="logsetu">
+        <h3>LogSetu</h3>
+        <p class="one">Turns any log format into one, and makes tampering visible.</p>
+        <ul class="points"><li>An air-gapped pipeline takes JSON, XML, CEF, LEEF and Syslog into the OCSF schema.</li><li>It finds personal data, watches for format drift and scores anomalies with Isolation Forest.</li><li>Every record joins an Ed25519-signed SHA-256 hash chain, so an edited log breaks the chain.</li></ul>
+        <p class="with">Team project. Built with Python, FastAPI, Pydantic, Scikit-learn, Gemini or local AI, Docker.</p>
+        <p><a class="button" href="https://github.com/GhostX1407/LogSetu">See the code<span class="sr"> for LogSetu</span></a></p>
+      </article>
+      <article class="project" id="drishti">
+        <h3>Drishti</h3>
+        <p class="one">Follows a vehicle across 30 CCTV cameras in real time.</p>
+        <ul class="points"><li>Detects, tracks and reads number plates with YOLOv8, ByteTrack and PaddleOCR, and accepts a read at a weighted confidence of 0.70.</li><li>Joins sightings from different cameras into one journey and infers the road route between them.</li><li>Live incident alerts, one-click emergency dispatch, and access control for three roles with an audit log.</li></ul>
+        <p class="with">Team project. Built with Python, FastAPI, YOLOv8, ByteTrack, PaddleOCR, OpenCV, WebSockets, Docker.</p>
+        <p><a class="button" href="https://github.com/MazedOut/Sentinel_Gujarat_CCTV_Platform">See the code<span class="sr"> for Drishti</span></a></p>
+      </article>
+      <article class="project" id="chakravyuh">
+        <h3>Chakravyuh</h3>
+        <p class="one">Helps people in India spot cyber fraud and report it fast.</p>
+        <ul class="points"><li>A Hindi and English assistant checks suspicious SMS and emails, with one-click escalation to the 1930 cyber-fraud helpline.</li><li>A phishing sandbox opens up email headers and spoofed domains, beside an IT Act 2000 guide to reporting in the golden hour.</li><li>Training labs simulate SQL injection, XSS, IDOR and SIEM log triage, with scoring.</li></ul>
+        <p class="with">Team project. Built with Python, Flask, React, SQLite, Gemini API.</p>
+        <p><a class="button" href="https://github.com/MazedOut/web-security-awareness-portal">See the code<span class="sr"> for Chakravyuh</span></a></p>
+      </article>
+      <article class="project" id="vendorguard">
+        <h3>VendorGuard CTI</h3>
+        <p class="one">Profiles the risk a company takes on with each vendor.</p>
+        <ul class="points"><li>Automated recon across live DNS, SSL/TLS, SPF and DMARC settings maps a vendor’s external attack surface.</li><li>LLM-assisted risk scores are tied to India’s DPDPA 2023 and CERT-In requirements.</li></ul>
+        <p class="with">Built with Python, Streamlit, Gemini API, DNS and SSL recon.</p>
+        <p><a class="button" href="https://github.com/MazedOut/vendorguard-cti-engine">See the code<span class="sr"> for VendorGuard CTI</span></a></p>
+      </article>
+      <article class="project" id="more">
+        <h3>Four more tools</h3>
+        <ul class="small"><li><a href="https://github.com/MazedOut/Weapon_Detection_using_YOLO">Weapon Detection using YOLO</a><p>A YOLO model that finds weapons in images and marks them with bounding boxes. The notebook covers data preparation, training, inference and results.</p><p class="with">Python, YOLO, OpenCV</p></li><li><a href="https://github.com/MazedOut/LogLens">LogLens</a><p>A log analyzer that detects anomalies and sorts them by severity.</p><p class="with">Python, Flask</p></li><li><a href="https://github.com/MazedOut/Threat-Feed-Aggregator">Threat Feed Aggregator</a><p>Collects and de-duplicates IPs, URLs, domains and file hashes from public threat feeds.</p><p class="with">Google Apps Script, Sheets</p></li><li><a href="https://github.com/MazedOut/PortHawk-">PortHawk</a><p>A multi-threaded port scanner with host discovery and banner grabbing.</p><p class="with">Python</p></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="pane" id="experience" aria-labelledby="experience-t">
+    <div class="bar"><h2 id="experience-t" tabindex="-1">Experience</h2><button class="close" type="button" hidden>Close<span class="sr"> Experience</span></button></div>
+    <div class="body">
+      <article class="job"><p class="when">Dec 2026 to Feb 2027</p><h3>Machine Learning Intern</h3><p class="org">e-Suvidha Foundation</p><ul class="points"><li>End-to-end ML pipeline: data cleaning, training, testing, validation and deployment.</li><li>Benchmarking the model against published approaches with evaluation metrics.</li></ul><p class="with">Python, Pandas, Scikit-learn, TensorFlow</p></article>
+      <article class="job"><p class="when">Dec 2026 to Jan 2027</p><h3>AI Intern</h3><p class="org">InAmigos Foundation</p><ul class="points"><li>n8n workflows that connect LLM APIs, webhooks and REST APIs to automate repetitive operations.</li><li>AI-assisted process optimization across those workflows.</li></ul><p class="with">n8n, LLM APIs, REST APIs, webhooks</p></article>
+      <article class="job"><p class="when">Jun to Jul 2024</p><h3>Cyber Domain Intern</h3><p class="org">Cyber Sanskar, Nashik</p><ul class="points"><li>Built and tested an automated scanner covering 10+ vulnerability classes.</li><li>AI-based malware analysis on 500+ real-world samples.</li></ul><p class="with">Python, VirusTotal API, OWASP ZAP, Nmap</p></article>
+    </div>
+  </section>
+
+  <section class="pane" id="skills" aria-labelledby="skills-t">
+    <div class="bar"><h2 id="skills-t" tabindex="-1">Skills</h2><button class="close" type="button" hidden>Close<span class="sr"> Skills</span></button></div>
+    <div class="body">
+      <dl class="kit"><div><dt>Security</dt><dd><span>VAPT</span> <span>SAST</span> <span>DAST</span> <span>OWASP Top 10</span> <span>MITRE ATT&amp;CK</span> <span>Threat modeling</span> <span>Threat detection and intelligence</span> <span>Incident response</span> <span>Network security</span> <span>Phishing analysis</span> <span>OSINT</span></dd></div><div><dt>Forensics</dt><dd><span>Evidence hashing and integrity</span> <span>Log and timeline analysis</span> <span>Telemetry</span> <span>Malware and IOC analysis</span> <span>Email header analysis</span> <span>Tamper-evident audit logging</span></dd></div><div><dt>Tools</dt><dd><span>Burp Suite</span> <span>OWASP ZAP</span> <span>Nmap</span> <span>Wireshark</span> <span>Metasploit</span> <span>Nessus</span> <span>OpenVAS</span> <span>Snort</span> <span>Hydra</span> <span>Autopsy</span> <span>VirusTotal</span> <span>Cisco Packet Tracer</span></dd></div><div><dt>AI and ML</dt><dd><span>TensorFlow</span> <span>Keras</span> <span>PyTorch</span> <span>Scikit-learn</span> <span>OpenCV</span> <span>YOLO</span> <span>CNN</span> <span>GAN</span> <span>LSTM/GRU</span> <span>Anomaly detection</span> <span>Model evaluation</span> <span>Prompt engineering</span> <span>LLM API integration</span></dd></div><div><dt>Code</dt><dd><span>Python</span> <span>SQL</span> <span>C</span> <span>C++</span> <span>Java</span> <span>JavaScript</span> <span>TypeScript</span> <span>Bash</span> <span>PowerShell</span> <span>FastAPI</span> <span>Flask</span> <span>React</span> <span>Streamlit</span> <span>Docker</span> <span>Pytest</span> <span>Git</span> <span>N8n</span></dd></div><div><dt>Cloud and systems</dt><dd><span>AWS IAM</span> <span>Boto3</span> <span>Linux</span> <span>Windows</span> <span>TCP/IP</span> <span>DNS</span> <span>HTTP</span> <span>SSL/TLS</span></dd></div><div><dt>Compliance</dt><dd><span>DPDPA 2023</span> <span>CERT-In</span> <span>IT Act 2000</span> <span>ISO 27001</span> <span>ISO 27701</span> <span>ISO 27005</span> <span>NIST CSF</span> <span>PCI DSS</span></dd></div></dl>
+    </div>
+  </section>
+
+  <section class="pane" id="research" aria-labelledby="research-t">
+    <div class="bar"><h2 id="research-t" tabindex="-1">Research</h2><button class="close" type="button" hidden>Close<span class="sr"> Research</span></button></div>
+    <div class="body">
+      <h3>Two data laws that collide</h3>
+      <p class="one">What happens when one cloud system has to obey both India and Russia.</p>
+      <ul class="points"><li>Finds 6 core architectural conflicts between India’s DPDPA 2023 and Russia’s 152-FZ and 242-FZ, in consent, data residency, cryptographic controls and compliance logging.</li><li>Comes with a Python scanner that detects data-localization conflicts in cloud storage settings.</li></ul>
+      <p class="with">“Cloud Data Localization Compliance Under India’s DPDPA 2023 and Russia’s 152-FZ/242-FZ: An Architectural Conflict Analysis”. Under review.</p>
+    </div>
+  </section>
+
+  <section class="pane" id="certificates" aria-labelledby="certificates-t">
+    <div class="bar"><h2 id="certificates-t" tabindex="-1">Certificates and awards</h2><button class="close" type="button" hidden>Close<span class="sr"> Certificates and awards</span></button></div>
+    <div class="body">
+      <dl class="figures">
+        <div><dt>Top 1%</dt><dd>worldwide on TryHackMe, with 350+ rooms completed</dd></div>
+        <div><dt>8+</dt><dd>directory listing vulnerabilities responsibly disclosed through Bugcrowd, including at Dell, Lenovo and NASA</dd></div>
+        <div><dt>4th of 650+</dt><dd>teams in the fintech track at Tetrathon, Navrachana University</dd></div>
+        <div><dt>Runner-up</dt><dd>at the CodeCraft hackathon, Nirma University</dd></div>
+      </dl>
+      <h3>Certifications</h3>
+      <ul class="rows">
+        <li><strong>Certified Ethical Hacker v13</strong><span>EC-Council</span></li>
+        <li><strong>SOC Level 1, Security Engineer, DevSecOps</strong><span>TryHackMe</span></li>
+        <li><strong>Cisco Certified Support Technician</strong><span>Cisco</span></li>
+        <li><strong>Networking Devices and Initial Configuration</strong><span>Cisco Networking Academy</span></li>
+        <li><strong>IT Specialist: JavaScript</strong><span>Pearson Certiport</span></li>
+      </ul>
+      <p><a class="button" href="https://www.credly.com/users/yash-jadhav.0ab00b2b">Verify on Credly</a></p>
+    </div>
+  </section>
+
+  <section class="pane" id="contact" aria-labelledby="contact-t">
+    <div class="bar"><h2 id="contact-t" tabindex="-1">Contact</h2><button class="close" type="button" hidden>Close<span class="sr"> Contact</span></button></div>
+    <div class="body">
+      <p class="one">I’m looking for work in security, forensics and AI/ML, and I’m happy to talk about anything in this room.</p>
+      <p class="mail"><a href="mailto:jadhavyash0017@gmail.com">jadhavyash0017@gmail.com</a></p>
+      <ul class="links"><li><a href="https://www.linkedin.com/in/yash-jadhav-8191412ba">LinkedIn</a></li><li><a href="https://github.com/MazedOut">GitHub</a></li><li><a href="https://tryhackme.com/p/MazedOut">TryHackMe</a></li><li><a href="https://www.credly.com/users/yash-jadhav.0ab00b2b">Credly</a></li></ul>
+    </div>
+  </section>
+  <section class="pane" id="terminal" aria-labelledby="terminal-t" hidden>
+    <div class="bar"><h2 id="terminal-t" tabindex="-1">Terminal</h2><button class="close" type="button">Close<span class="sr"> Terminal</span></button></div>
+    <div class="body term"><div id="lines" role="log"></div><form id="prompt"><label for="cmd">yash@night:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></form></div>
+  </section>
+</main>
+
+<nav id="dock" aria-label="Sections">
+  <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+</nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
