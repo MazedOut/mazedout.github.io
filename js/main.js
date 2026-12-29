@@ -44,7 +44,7 @@ function route() {
 }
 function choose(id) { projects.forEach(a => a.hidden = a.id !== id); $$('.picker button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id)); const b = panes.projects.querySelector('.body'); b.scrollTop = 0; }
 const picker = $('.picker'); picker.hidden = false;
-for (const a of projects) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = a.id; b.textContent = { soc: 'SOC Engine', iam: 'IAM Blast Radius', vendorguard: 'VendorGuard', more: 'More' }[a.id] || a.querySelector('h3').textContent; b.onclick = () => choose(a.id); picker.append(b); }
+for (const a of projects) { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = a.id; b.textContent = { iam: 'IAM Blast Radius', soc: 'SOC Engine', vendorguard: 'VendorGuard', weapons: 'Weapon Detection', threatfeed: 'Threat Feeds' }[a.id] || a.querySelector('h3').textContent; b.onclick = () => choose(a.id); picker.append(b); }
 choose(projects[0].id);
 for (const p of Object.values(panes)) {
   const c = p.querySelector('.close'); c.hidden = false; c.onclick = () => closeOne(p); p.addEventListener('pointerdown', () => top(p));

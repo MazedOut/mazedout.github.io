@@ -46,7 +46,7 @@
       <p>I’m in the third year of a B.Sc. (Hons) in IT, Cyber Security and Digital Forensics at Parul University in Vadodara, India, and a Certified Ethical Hacker (CEH v13). In 2026 I spent a semester at ITMO University in St. Petersburg, Russia, and finished it with a GPA of 5.00 out of 5.00.</p>
       <p>On campus I’m President of the Cyber Security and Forensics Club and Technical Lead of the Software Development Club. I speak English, Hindi and Marathi.</p>
       <h3>Education</h3>
-      <ul class="rows"><li><strong>B.Sc. (Hons) IT, Cyber Security &amp; Digital Forensics</strong><span>Parul University, Vadodara, 2024 to 2028</span><b>CGPA 9.26</b></li><li><strong>Semester exchange</strong><span>ITMO University, St. Petersburg, Feb to Jun 2026</span><b>GPA 5.00 / 5.00</b></li><li><strong>Diploma in Neural Networks &amp; Deep Learning</strong><span>Parul University, 2025 to 2026</span><b>CGPA 8.75</b></li><li><strong>Diploma in Blockchain Technology</strong><span>Parul University, 2024 to 2025</span><b>CGPA 9.30</b></li></ul>
+      <ul class="rows"><li><strong>B.Sc. (Hons) IT, Cyber Security &amp; Digital Forensics</strong><span>Parul University, Vadodara, 2024 to 2028</span><b>CGPA 9.26</b></li><li><strong>Semester exchange</strong><span>ITMO University, St. Petersburg, Feb to Jun 2026</span><b>GPA 5.00 / 5.00</b></li><li><strong>Diploma in Neural Networks &amp; Deep Learning</strong><span>Parul University, 2025 to 2026</span><b>CGPA 8.88</b></li><li><strong>Diploma in Blockchain Technology</strong><span>Parul University, 2024 to 2025</span><b>CGPA 9.30</b></li></ul>
     </div>
   </section>
 
@@ -54,12 +54,12 @@
     <div class="bar"><h2 id="projects-t" tabindex="-1">Projects</h2><button class="close" type="button" hidden>Close<span class="sr"> Projects</span></button></div>
     <div class="body">
       <div class="picker" role="group" aria-label="Choose a project" hidden></div>
-      <article class="project" id="soc">
-        <h3>SOC Reconciliation Engine</h3>
-        <p class="one">Rebuilds what really happened when security logs disagree.</p>
-        <ul class="points"><li>Weighs conflicting EDR, IDS, SIEM and system logs by how recent each event is and how reliable its source is.</li><li>A time-travel scrubber and what-if replay show the state at any moment, each with a SHA-256 ID and an audit trail.</li><li>Pytest scenarios cover conflicts, duplicates, late or missing data and repeatable replays.</li></ul>
-        <p class="with">Built with Python, FastAPI, Pydantic, Pytest, React, TypeScript, Docker.</p>
-        <p><a class="button" href="https://github.com/MazedOut/recon-reconciliation-engine">See the code<span class="sr"> for SOC Reconciliation Engine</span></a></p>
+      <article class="project" id="vyapaar">
+        <h3>Vyapaar Mitra</h3>
+        <p class="one">A bookkeeper for small Indian shops that you talk to.</p>
+        <ul class="points"><li>A shopkeeper speaks or types an entry in Hinglish, Hindi, Gujarati or English, and gets a card to confirm, with Undo.</li><li>Local rules read most entries first. A local model and then Gemini only step in when the rules aren’t sure.</li><li>The AI never writes to the database directly, and big or unusual entries have to be confirmed first.</li></ul>
+        <p class="with">Team of five. I own the core parser and the shared data contracts. Built with TypeScript, React, Hono, Supabase, Ollama, Gemini API.</p>
+        <p><a class="button" href="https://github.com/MazedOut/vyapaar_mitra">See the code<span class="sr"> for Vyapaar Mitra</span></a></p>
       </article>
       <article class="project" id="tallybook">
         <h3>TallyBook</h3>
@@ -75,37 +75,68 @@
         <p class="with">Built with TypeScript, React, React Flow, Zustand, AWS SDK, Boto3, Gemini API.</p>
         <p><a class="button" href="https://github.com/MazedOut/IAM_Blast_Radius_Simulator">See the code<span class="sr"> for IAM Blast Radius Visualizer</span></a></p>
       </article>
-      <article class="project" id="logsetu">
-        <h3>LogSetu</h3>
-        <p class="one">Turns any log format into one, and makes tampering visible.</p>
-        <ul class="points"><li>An air-gapped pipeline takes JSON, XML, CEF, LEEF and Syslog into the OCSF schema.</li><li>It finds personal data, watches for format drift and scores anomalies with Isolation Forest.</li><li>Every record joins an Ed25519-signed SHA-256 hash chain, so an edited log breaks the chain.</li></ul>
-        <p class="with">Team project. Built with Python, FastAPI, Pydantic, Scikit-learn, Gemini or local AI, Docker.</p>
-        <p><a class="button" href="https://github.com/GhostX1407/LogSetu">See the code<span class="sr"> for LogSetu</span></a></p>
-      </article>
-      <article class="project" id="drishti">
-        <h3>Drishti</h3>
-        <p class="one">Follows a vehicle across 30 CCTV cameras in real time.</p>
-        <ul class="points"><li>Detects, tracks and reads number plates with YOLOv8, ByteTrack and PaddleOCR, and accepts a read at a weighted confidence of 0.70.</li><li>Joins sightings from different cameras into one journey and infers the road route between them.</li><li>Live incident alerts, one-click emergency dispatch, and access control for three roles with an audit log.</li></ul>
-        <p class="with">Team project. Built with Python, FastAPI, YOLOv8, ByteTrack, PaddleOCR, OpenCV, WebSockets, Docker.</p>
-        <p><a class="button" href="https://github.com/MazedOut/Sentinel_Gujarat_CCTV_Platform">See the code<span class="sr"> for Drishti</span></a></p>
+      <article class="project" id="soc">
+        <h3>SOC Reconciliation Engine</h3>
+        <p class="one">Rebuilds what really happened when security logs disagree.</p>
+        <ul class="points"><li>Weighs conflicting EDR, IDS, SIEM and system logs by how recent each event is and how reliable its source is.</li><li>A time-travel scrubber and what-if replay show the state at any moment, each with a SHA-256 ID and an audit trail.</li><li>Pytest scenarios cover conflicts, duplicates, late or missing data and repeatable replays.</li></ul>
+        <p class="with">Built with Python, FastAPI, Pydantic, Pytest, React, TypeScript, Docker.</p>
+        <p><a class="button" href="https://github.com/MazedOut/recon-reconciliation-engine">See the code<span class="sr"> for SOC Reconciliation Engine</span></a></p>
       </article>
       <article class="project" id="chakravyuh">
         <h3>Chakravyuh</h3>
         <p class="one">Helps people in India spot cyber fraud and report it fast.</p>
-        <ul class="points"><li>A Hindi and English assistant checks suspicious SMS and emails, with one-click escalation to the 1930 cyber-fraud helpline.</li><li>A phishing sandbox opens up email headers and spoofed domains, beside an IT Act 2000 guide to reporting in the golden hour.</li><li>Training labs simulate SQL injection, XSS, IDOR and SIEM log triage, with scoring.</li></ul>
-        <p class="with">Team project. Built with Python, Flask, React, SQLite, Gemini API.</p>
+        <ul class="points"><li>An assistant that speaks English, Hindi and Hinglish checks suspicious SMS and emails, and links straight to the 1930 cyber-fraud helpline.</li><li>A phishing sandbox opens up email headers and spoofed domains, beside an IT Act 2000 guide to reporting in the golden hour.</li><li>Training labs simulate SQL injection, XSS, IDOR and SIEM log triage, with scoring.</li></ul>
+        <p class="with">Team of two. I built the React frontend, admin tools, quizzes, breach check and tests. Built with Python, Flask, React, SQLite, Gemini API.</p>
         <p><a class="button" href="https://github.com/MazedOut/web-security-awareness-portal">See the code<span class="sr"> for Chakravyuh</span></a></p>
+      </article>
+      <article class="project" id="drishti">
+        <h3>Drishti</h3>
+        <p class="one">Turns CCTV feeds into searchable vehicle sightings, alerts and routes.</p>
+        <ul class="points"><li>Detects and tracks vehicles with YOLOv8 and ByteTrack, reads number plates with PaddleOCR and checks them against a watchlist.</li><li>Joins sightings from different cameras into one journey and infers the road route between them.</li><li>A dashboard for 30 sandbox cameras, with three user roles and an audit log. The alerts it starts with are sample data.</li></ul>
+        <p class="with">Team project and hackathon prototype. Built with Python, FastAPI, YOLOv8, ByteTrack, PaddleOCR, OpenCV, WebSockets.</p>
+        <p><a class="button" href="https://github.com/MazedOut/Sentinel_Gujarat_CCTV_Platform">See the code<span class="sr"> for Drishti</span></a></p>
+      </article>
+      <article class="project" id="logsetu">
+        <h3>LogSetu</h3>
+        <p class="one">Turns any log format into one, and makes tampering visible.</p>
+        <ul class="points"><li>An air-gapped pipeline takes JSON, XML, CEF, LEEF and Syslog into the OCSF schema.</li><li>It finds personal data, watches for format drift and scores anomalies with Isolation Forest.</li><li>Every record joins an Ed25519-signed SHA-256 hash chain, so an edited log breaks the chain.</li></ul>
+        <p class="with">Team project. The code is in my teammate’s repository. Built with Python, FastAPI, Pydantic, Scikit-learn, Gemini or local AI, Docker.</p>
+        <p><a class="button" href="https://github.com/GhostX1407/LogSetu">See the code<span class="sr"> for LogSetu</span></a></p>
       </article>
       <article class="project" id="vendorguard">
         <h3>VendorGuard CTI</h3>
         <p class="one">Profiles the risk a company takes on with each vendor.</p>
-        <ul class="points"><li>Automated recon across live DNS, SSL/TLS, SPF and DMARC settings maps a vendor’s external attack surface.</li><li>LLM-assisted risk scores are tied to India’s DPDPA 2023 and CERT-In requirements.</li></ul>
-        <p class="with">Built with Python, Streamlit, Gemini API, DNS and SSL recon.</p>
+        <ul class="points"><li>Live checks of a vendor’s DNS, SSL/TLS, SPF and DMARC settings show what is exposed from the outside.</li><li>Gemini turns the results into a risk grade tied to India’s DPDPA 2023 and CERT-In requirements.</li></ul>
+        <p class="with">Team of three, which I led. Built with Python, Streamlit, Gemini API, DNS and SSL recon.</p>
         <p><a class="button" href="https://github.com/MazedOut/vendorguard-cti-engine">See the code<span class="sr"> for VendorGuard CTI</span></a></p>
       </article>
-      <article class="project" id="more">
-        <h3>Four more tools</h3>
-        <ul class="small"><li><a href="https://github.com/MazedOut/Weapon_Detection_using_YOLO">Weapon Detection using YOLO</a><p>A YOLO model that finds weapons in images and marks them with bounding boxes. The notebook covers data preparation, training, inference and results.</p><p class="with">Python, YOLO, OpenCV</p></li><li><a href="https://github.com/MazedOut/LogLens">LogLens</a><p>A log analyzer that detects anomalies and sorts them by severity.</p><p class="with">Python, Flask</p></li><li><a href="https://github.com/MazedOut/Threat-Feed-Aggregator">Threat Feed Aggregator</a><p>Collects and de-duplicates IPs, URLs, domains and file hashes from public threat feeds.</p><p class="with">Google Apps Script, Sheets</p></li><li><a href="https://github.com/MazedOut/PortHawk-">PortHawk</a><p>A multi-threaded port scanner with host discovery and banner grabbing.</p><p class="with">Python</p></li></ul>
+      <article class="project" id="weapons">
+        <h3>Weapon Detection using YOLO</h3>
+        <p class="one">Finds weapons in images and draws a box around them.</p>
+        <ul class="points"><li>One notebook covers the whole path: preparing the data, training the YOLO model, running it and reading the results.</li></ul>
+        <p class="with">Built with Python, YOLO, OpenCV.</p>
+        <p><a class="button" href="https://github.com/MazedOut/Weapon_Detection_using_YOLO">See the code<span class="sr"> for Weapon Detection using YOLO</span></a></p>
+      </article>
+      <article class="project" id="porthawk">
+        <h3>PortHawk</h3>
+        <p class="one">A quick port scanner for networks you’re allowed to test.</p>
+        <ul class="points"><li>Finds hosts on a subnet, scans TCP ports on many threads and reads service banners.</li><li>Saves results as text, JSON or CSV.</li></ul>
+        <p class="with">Built with Python.</p>
+        <p><a class="button" href="https://github.com/MazedOut/PortHawk-">See the code<span class="sr"> for PortHawk</span></a></p>
+      </article>
+      <article class="project" id="threatfeed">
+        <h3>Threat Feed Aggregator</h3>
+        <p class="one">Collects public threat feeds into one clean sheet.</p>
+        <ul class="points"><li>Fetches IPs, URLs, domains and file hashes from public feeds such as URLhaus, and removes duplicates.</li><li>Keeps the source and time of each one, with a summary by type.</li></ul>
+        <p class="with">Built with Google Apps Script, Sheets.</p>
+        <p><a class="button" href="https://github.com/MazedOut/Threat-Feed-Aggregator">See the code<span class="sr"> for Threat Feed Aggregator</span></a></p>
+      </article>
+      <article class="project" id="loglens">
+        <h3>LogLens</h3>
+        <p class="one">Upload a log file and see what looks wrong.</p>
+        <ul class="points"><li>Flags failed logins, errors and suspicious patterns, and sorts them into high, medium and low severity.</li></ul>
+        <p class="with">Built with Python, Flask.</p>
+        <p><a class="button" href="https://github.com/MazedOut/LogLens">See the code<span class="sr"> for LogLens</span></a></p>
       </article>
     </div>
   </section>
